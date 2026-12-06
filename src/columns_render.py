@@ -38,6 +38,7 @@ class GameBoard:
 
         self._legend_image = self._load_asset("columns_legend.png")
         self._game_over_image = self._load_asset("columns_game_over.png")
+        self._paused_image = self._load_asset("columns_game_paused.png")
 
     def _load_asset(self, filename: str) -> pygame.Surface | None:
         path = Path(__file__).resolve().parent / filename
@@ -48,7 +49,8 @@ class GameBoard:
             return None
 
     def render(self, surface: pygame.Surface, game: ColumnsGame, next_jewels: list[str], 
-               faller_locked: bool, score: int, high_score: int, elapsed_time: float) -> None:
+               faller_locked: bool, score: int, high_score: int, elapsed_time: float, 
+               paused: bool = False) -> None:
         """Renders the full arcade frame including HUD stats, title banner, and controls legend."""
 
         width, height = surface.get_size()
@@ -63,7 +65,9 @@ class GameBoard:
         self._draw_banner_and_legend(surface, layout)
 
         if game.is_game_over():
-            self._draw_game_over(surface, layout)
+            self._draw_popup(surface, layout, self._game_over_image)
+        elif paused:
+            self._draw_popup(surface, layout, self._paused_image)
 
     def _draw_board_contents( self, screen: pygame.Surface, layout: dict[str, pygame.Rect | int], 
                             game: ColumnsGame, faller_locked: bool) -> None:
@@ -344,9 +348,10 @@ class GameBoard:
         self._blit_scaled_asset(surface, self._legend_image, legend_box.inflate(-8, -8))
 
 
-    def _draw_game_over(self, screen: pygame.Surface,
-                        layout: dict[str, pygame.Rect | int]) -> None:
-        """Dims the board and shows a centered neon popup card with the game over image."""
+    def _draw_popup(self, screen: pygame.Surface,
+                        layout: dict[str, pygame.Rect | int],
+                        image: pygame.Surface | None) -> None:
+        """Dims the board and shows a centered neon popup card with specified image."""
 
         board_area = layout["board"]
         if not isinstance(board_area, pygame.Rect):
@@ -371,8 +376,10 @@ class GameBoard:
         
         pygame.draw.rect(screen, PANEL_COLOR, popup_card, border_radius=8)
         pygame.draw.rect(screen, NEON_BORDER_INNER, popup_card, width=2, border_radius=8)
-        self._blit_scaled_asset(screen, self._game_over_image, popup_card.inflate(-8, -8))
-    
+        self._blit_scaled_asset(screen, image, popup_card.inflate(-8, -8))
+
+
+     
 
 class GamePiece: 
     """Represents a single game piece (jewel) on the board."""

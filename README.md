@@ -22,6 +22,7 @@ On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
 | Move left / right | Left / Right arrows or A / D |
 | Rotate jewel order | Space or Up arrow |
 | Soft drop | Down arrow or S |
+| Pause / resume | P |
 | Restart | R |
 | Quit | Q |
 
@@ -34,4 +35,4 @@ The next-piece preview helps you plan. Different jewel shapes and colors help di
 - `src/columns_render.py` draws the board, HUD, jewels, and artwork.
 - `src/project5.py` launches the game.
 
-Originally developed as a UC Irvine ICS H32 project. The interface uses generated artwork for the title, controls, and game-over panels.
+Originally developed as a UC Irvine ICS H32 project. The interface uses generated artwork for the title, controls, pause, and game-over panels.

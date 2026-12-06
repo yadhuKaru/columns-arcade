@@ -19,6 +19,7 @@ class ColumnsController:
         self._step_stopwatch = 0.0  # Time tracker for game steps
         self._elapsed_time = 0.0
         self._next_jewels: list[str] = self._roll_jewels()
+        self._paused = False
 
         # Scoring state
         self._score = 0
@@ -52,6 +53,11 @@ class ColumnsController:
             if key == pygame.K_r:
                 self._restart_game()
 
+            return
+        
+
+        if key == pygame.K_p:
+            self._paused = not self._paused
             return
 
         if key == pygame.K_q:
@@ -116,7 +122,7 @@ class ColumnsController:
 
         # Update the rotate timer
     
-        if self._game.is_game_over():
+        if self._game.is_game_over() or self._paused:
             return
 
         self._elapsed_time += dt
@@ -166,7 +172,7 @@ class ColumnsController:
             self._update(dt)
 
             self._renderer.render(surface, self._game, self._next_jewels, self.faller_locked(), 
-                                  self._score, self._high_score, self._elapsed_time)
+                                  self._score, self._high_score, self._elapsed_time, paused=self._paused)
             pygame.display.flip()
 
 
